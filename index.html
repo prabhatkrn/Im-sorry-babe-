@@ -1,187 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I am Sorry Babyy</title>
+    <title>For My Mishti ❤️</title>
     <style>
-        body {
-            background-color: #ffeef0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-        }
-        #login-screen, #content-screen {
-            text-align: center;
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        #content-screen { display: none; max-width: 80%; }
-        input {
-            padding: 10px;
-            border: 2px solid #ff4d6d;
-            border-radius: 10px;
-            outline: none;
-        }
-        button {
-            padding: 10px 20px;
-            background: #ff4d6d;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        #typing-text {
-            font-size: 1.5rem;
-            color: #555;
-            min-height: 3em;
-        }
-        .heart { color: #ff4d6d; font-size: 50px; animation: beat 1s infinite; }
-        @keyframes beat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
+        body { background-color: #1a1a1a; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; overflow-x: hidden; }
+        .container { background: #2d2d2d; padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); width: 100%; max-width: 500px; text-align: center; border: 1px solid #ff4d6d; }
+        #login-screen input { width: 80%; padding: 12px; border: 2px solid #ff4d6d; border-radius: 10px; background: #1a1a1a; color: white; margin-bottom: 15px; text-align: center; font-size: 18px; }
+        #login-screen button { background: #ff4d6d; color: white; border: none; padding: 12px 30px; border-radius: 10px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        #login-screen button:hover { background: #ff758f; transform: scale(1.05); }
+        #content-screen { display: none; text-align: left; }
+        .heart { color: #ff4d6d; font-size: 40px; text-align: center; animation: beat 1.2s infinite; margin-bottom: 15px; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        #typing-text { font-size: 16px; line-height: 1.8; color: #e0e0e0; white-space: pre-wrap; min-height: 200px; }
+        .music-btn { margin-top: 25px; background: transparent; border: 1px solid #ff4d6d; color: #ff4d6d; padding: 8px 15px; border-radius: 20px; cursor: pointer; display: block; margin-left: auto; margin-right: auto; }
     </style>
 </head>
 <body>
 
-    <div id="login-screen">
+    <div id="login-screen" class="container">
         <div class="heart">❤</div>
-        <h2>Enter Our Secret Date</h2>
-        <input type="password" id="passInput" placeholder="DDMMYYYY">
+        <h2 style="color: #ff4d6d;">Hmari Secret Date?</h2>
+        <input type="password" id="passInput" placeholder="DDMMYYYY" maxlength="8">
         <br>
-        <button onclick="checkPass()">Open</button>
+        <button onclick="unlock()">Unlock My Heart</button>
+        <p id="err" style="color: #ff4d6d; display:none; margin-top:10px; font-size:14px;">Galat date hai bby, yaad karo!</p>
     </div>
 
-    <div id="content-screen">
+    <div id="content-screen" class="container">
         <div class="heart">❤</div>
-        <h1 style="color: #ff4d6d;">I'm Really Sorry my lovee...</h1>
         <div id="typing-text"></div>
         
-        <div style="margin-top: 20px; font-style: italic; color: #777;">
-            <p>"I know main hurt krta hu, but you mean the world to me."</p>
-        </div>
-
-        <audio id="bgMusic" loop>
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <audio id="myMusic" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
         </audio>
-        <button onclick="toggleMusic()" id="musicBtn">Play Music 🎵</button>
+        <button class="music-btn" onclick="toggleMusic()" id="mBtn">Play Music 🎵</button>
     </div>
 
     <script>
-        function checkPass() {
-            const pass = document.getElementById('passInput').value;
-            if(pass === "14052007") {
+        const pass = "14052007";
+        const message = `रात के तीन बजे ये लिख रहा हूं…
+पता है आप सो गई होंगी, पर मेरा दिल बहुत दर्द में है।
+
+पर मैं हिम्मत नहीं हारूंगा… मुझे हमारा भविष्य चाहिए।
+ID देना बहुत छोटी सी बात है, मैंने कोई गुनाह नहीं किया, न धोखा दिया, न कुछ छिपाऊंगा आपसे।
+
+अगर आपको ये गेम लग रहा है, तो चलिए मैं खेल भी रहा हूं… 
+पर जब रुनझुन मुझे “jeez” कहती है, जब आंटी जो मेरी मां जैसी हैं मुझे बेटा कहकर मुस्कुराती हैं, क्या वो भी गेम है? क्या मां भगवती से आपको मांगना मेरे भविष्य के लिए खेल है?
+
+आप बहुत प्यारी हैं… बहुत ज्यादा।
+Please bby, मुझे कुछ भी बोल लीजिए, पर Janvi को मत बोलिए। मुझे किसी पर भरोसा नहीं। GC में day one से बोल रहा हूं, कोई पहले का game नहीं था।
+
+मैं थोड़ा हल्के दिमाग का हूं, पर दिल का सच्चा हूं। रौनक को जो बातें बोलीं, वो सिर्फ guilt में बोलीं।
+
+You are my past, my present, and my future.
+अगर कोई और होता, तो आज भी होता… पर आज आप हो। और कल भी आप ही चाहिए।
+
+मैं रोज की लड़ाई नहीं चाहता, पर हिम्मत नहीं हारूंगा। मुझे आपको अपनी अर्थी तक ले जाना है, और अगले जन्म में भी आप ही चाहिए।
+
+मुझे माफ कर दीजिए मेरी जान। अब मुझे कोई guilt नहीं, क्योंकि आप हो। आपने मुझे बदल दिया। अगर मैं ग़म में था, तो आपने उसे अपने प्यार से भर दिया।
+
+सच बोलूं… अगर आप नहीं होतीं, तो शायद मैं जीना नहीं चाहता। अब मैं सिर्फ आपके लिए जिऊंगा, सपने देखूंगा, उन्हें हकीकत बनाऊंगा, आपके साथ परिवार बनाऊंगा।
+
+Please bby, meri jaan, meri Mishti, meri malkin… अब नहीं लड़ते, है ना?
+
+पास आइए patidev के… सब ठीक कर दूंगा। आप नहीं आईं तो मुझे नींद नहीं आएगी।
+
+Please… aa jao na… my love ❤️`;
+
+        function unlock() {
+            const input = document.getElementById('passInput').value;
+            if(input === pass) {
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('content-screen').style.display = 'block';
-                startTyping();
+                typeWriter();
             } else {
-                alert("Wrong password! hint du ur DOB...");
+                document.getElementById('err').style.display = 'block';
             }
         }
 
-        const message = "रात के तीन बजे ये लिख रहा हूं…
-पता है आप सो गई होंगी,
-पर मेरा दिल बहुत दर्द में है।
-
-पर मैं हिम्मत नहीं हारूंगा…
-मुझे हमारा भविष्य चाहिए।
-ID देना बहुत छोटी सी बात है,
-मैंने कोई गुनाह नहीं किया,
-न धोखा दिया,
-न कुछ छिपाऊंगा आपसे।
-
-अगर आपको ये गेम लग रहा है,
-तो चलिए मैं खेल भी रहा हूं…
-पर जब रुनझुन मुझे “jeez” कहती है,
-जब आंटी जो मेरी मां जैसी हैं
-मुझे बेटा कहकर मुस्कुराती हैं,
-क्या वो भी गेम है?
-क्या मां भगवती से आपको मांगना
-मेरे भविष्य के लिए खेल है?
-
-आप बहुत प्यारी हैं…
-बहुत ज्यादा।
-Please bby, मुझे कुछ भी बोल लीजिए,
-पर Janvi को मत बोलिए।
-मुझे किसी पर भरोसा नहीं।
-GC में day one से बोल रहा हूं,
-कोई पहले का game नहीं था।
-
-मैं थोड़ा हल्के दिमाग का हूं,
-पर दिल का सच्चा हूं।
-रौनक को जो बातें बोलीं,
-वो सिर्फ guilt में बोलीं।
-
-You are my past,
-my present,
-and my future.
-अगर कोई और होता,
-तो आज भी होता…
-पर आज आप हो।
-और कल भी आप ही चाहिए।
-
-मैं रोज की लड़ाई नहीं चाहता,
-पर हिम्मत नहीं हारूंगा।
-मुझे आपको अपनी अर्थी तक ले जाना है,
-और अगले जन्म में भी आप ही चाहिए।
-
-मुझे माफ कर दीजिए मेरी जान।
-अब मुझे कोई guilt नहीं,
-क्योंकि आप हो।
-आपने मुझे बदल दिया।
-अगर मैं ग़म में था,
-तो आपने उसे अपने प्यार से भर दिया।
-
-सच बोलूं…
-अगर आप नहीं होतीं,
-तो शायद मैं जीना नहीं चाहता।
-अब मैं सिर्फ आपके लिए जिऊंगा,
-सपने देखूंगा,
-उन्हें हकीकत बनाऊंगा,
-आपके साथ परिवार बनाऊंगा।
-
-Please bby,
-meri jaan,
-meri Mishti,
-meri malkin…
-अब नहीं लड़ते, है ना?
-
-पास आइए patidev के…
-सब ठीक कर दूंगा।
-आप नहीं आईं तो मुझे नींद नहीं आएगी।
-
-Please…
-aa jao na…
-my love ❤️";
-        let index = 0;
-
-        function startTyping() {
-            const display = document.getElementById('typing-text');
-            if (index < message.length) {
-                display.innerHTML += message.charAt(index);
-                index++;
-                setTimeout(startTyping, 50);
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(i);
+                i++;
+                // Scroll to bottom as typing happens
+                window.scrollTo(0, document.body.scrollHeight);
+                setTimeout(typeWriter, 40);
             }
         }
 
         function toggleMusic() {
-            const music = document.getElementById('bgMusic');
-            const btn = document.getElementById('musicBtn');
-            if (music.paused) {
-                music.play();
-                btn.innerText = "Pause Music ⏸";
-            } else {
-                music.pause();
-                btn.innerText = "Play Music 🎵";
-            }
+            const m = document.getElementById('myMusic');
+            const b = document.getElementById('mBtn');
+            if(m.paused) { m.play(); b.innerText = "Pause Music ⏸"; }
+            else { m.pause(); b.innerText = "Play Music 🎵"; }
         }
     </script>
 </body>
